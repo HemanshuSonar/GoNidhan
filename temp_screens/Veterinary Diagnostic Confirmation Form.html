@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clinical Diagnosis &amp; Treatment Plan - GoNidhan</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f7f9fb",
+                    "primary-container": "#0e7c7b",
+                    "surface": "#f7f9fb",
+                    "on-background": "#191c1e",
+                    "on-tertiary": "#ffffff",
+                    "primary": "#006161",
+                    "primary-fixed": "#98f2f0",
+                    "background": "#f7f9fb",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#bfd5fe",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#bdc9c8",
+                    "on-secondary": "#ffffff",
+                    "surface-variant": "#e0e3e5",
+                    "tertiary-container": "#9a6400",
+                    "on-tertiary-container": "#fff2e6",
+                    "surface-container": "#eceef0",
+                    "surface-container-high": "#e6e8ea",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb956",
+                    "on-secondary-fixed": "#001c3b",
+                    "on-secondary-fixed-variant": "#314769",
+                    "surface-dim": "#d8dadc",
+                    "on-surface-variant": "#3e4948",
+                    "inverse-surface": "#2d3133",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-primary-container": "#c3fffd",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#465c7f",
+                    "on-surface": "#191c1e",
+                    "on-primary-fixed": "#002020",
+                    "on-tertiary-fixed": "#2a1800",
+                    "surface-tint": "#006a69",
+                    "inverse-on-surface": "#eff1f3",
+                    "tertiary": "#794e00",
+                    "on-tertiary-fixed-variant": "#643f00",
+                    "on-primary-fixed-variant": "#00504f",
+                    "secondary-fixed": "#d5e3ff",
+                    "secondary": "#495f82",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#b1c7f0",
+                    "surface-container-low": "#f2f4f6",
+                    "outline": "#6e7979",
+                    "inverse-primary": "#7cd5d3",
+                    "primary-fixed-dim": "#7cd5d3",
+                    "tertiary-fixed": "#ffddb5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "sm": "8px",
+                    "gutter": "16px",
+                    "margin-desktop": "48px",
+                    "xl": "32px",
+                    "base": "4px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill-1 {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Clinical form specific styles */
+        .card-shadow {
+            box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.05);
+        }
+        
+        .toggle-btn-active {
+            background-color: #0e7c7b;
+            color: white;
+            border-color: #0e7c7b;
+        }
+        
+        .toggle-btn-inactive {
+            background-color: white;
+            color: #3e4948;
+            border-color: #bdc9c8;
+        }
+        
+        /* Custom radio button styling */
+        input[type="radio"]:checked {
+            background-color: #0e7c7b;
+            border-color: #0e7c7b;
+        }
+        
+        /* Smooth transitions for interactive elements */
+        .interactive-element {
+            transition: all 0.2s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased min-h-screen">
+<!-- Top Navigation (Contextual departure implies back button logic) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-surface border-b border-outline-variant flat no shadows">
+<div class="flex items-center gap-sm">
+<button aria-label="Go back" class="p-2 -ml-2 text-on-surface-variant hover:bg-surface-variant rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary tracking-tight">Clinical Diagnosis</h1>
+</div>
+<div class="flex items-center gap-sm">
+<button aria-label="Cancel" class="p-2 text-on-surface-variant hover:bg-surface-variant rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined text-[24px]">close</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-[80px] pb-[100px] px-margin-mobile md:px-margin-desktop max-w-[800px] mx-auto w-full flex flex-col gap-lg">
+<!-- 1. Animal Summary Header Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md card-shadow flex flex-col md:flex-row md:items-center justify-between gap-sm border-l-4 border-l-error">
+<div class="flex items-center gap-md">
+<div class="bg-error-container text-on-error-container p-3 rounded-full flex-shrink-0">
+<span class="material-symbols-outlined icon-fill-1 text-[28px]">warning</span>
+</div>
+<div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-md md:text-headline-md text-on-surface mb-1">Cow Tag #104</h2>
+<p class="font-label-md text-label-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">sensors</span>
+                        Predicted Risk: <strong>84% (High)</strong>
+</p>
+</div>
+</div>
+<div class="bg-surface-container-low px-md py-sm rounded border border-outline-variant/50">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Primary Driver</p>
+<p class="font-body-md text-body-md text-on-surface font-medium">EC Variance (Conductivity)</p>
+</div>
+</section>
+<!-- 2. Diagnostic Verification Section -->
+<section class="flex flex-col gap-md">
+<h3 class="font-headline-md text-headline-md text-on-surface border-b border-outline-variant pb-2">Diagnostic Verification</h3>
+<!-- CMT Result -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md card-shadow">
+<div class="flex justify-between items-start mb-sm">
+<label class="font-label-md text-label-md text-on-surface font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">science</span>
+                        California Mastitis Test (CMT) Result
+                    </label>
+<span class="bg-surface-container px-2 py-1 rounded font-label-sm text-label-sm text-on-surface-variant">Required</span>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-sm mt-md">
+<button class="interactive-element w-full py-sm px-2 border rounded-md font-label-md text-label-md toggle-btn-inactive hover:border-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-1 text-center" onclick="selectCmt(this)" type="button">
+                        Negative (0)
+                    </button>
+<button class="interactive-element w-full py-sm px-2 border rounded-md font-label-md text-label-md toggle-btn-inactive hover:border-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-1 text-center" onclick="selectCmt(this)" type="button">
+                        Trace
+                    </button>
+<button class="interactive-element w-full py-sm px-2 border rounded-md font-label-md text-label-md toggle-btn-inactive hover:border-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-1 text-center" onclick="selectCmt(this)" type="button">
+                        Positive 1+
+                    </button>
+<button class="interactive-element w-full py-sm px-2 border rounded-md font-label-md text-label-md toggle-btn-active focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-1 text-center" onclick="selectCmt(this)" type="button">
+                        Positive 2+/3+
+                    </button>
+</div>
+</div>
+<!-- Affected Quarter Selection -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md card-shadow">
+<label class="font-label-md text-label-md text-on-surface font-semibold flex items-center gap-2 mb-md">
+<span class="material-symbols-outlined text-[20px] text-primary">target</span>
+                    Affected Quarter Selection
+                </label>
+<div class="flex justify-center items-center py-md">
+<div class="grid grid-cols-2 gap-2 w-[240px] h-[240px] relative">
+<!-- Cow icon background hint -->
+<div class="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[120px]">cruelty_free</span>
+</div>
+<!-- Front Left -->
+<button class="interactive-element border-2 border-outline-variant rounded-tl-[40px] rounded-tr-lg rounded-bl-lg rounded-br-lg hover:border-primary bg-surface flex flex-col items-center justify-center gap-1 focus:outline-none focus:ring-2 focus:ring-primary h-full w-full group" onclick="toggleQuarter(this)" type="button">
+<span class="font-label-md text-label-md text-on-surface-variant group-hover:text-primary transition-colors">FL</span>
+<span class="text-xs text-outline group-hover:text-primary transition-colors">Front Left</span>
+</button>
+<!-- Front Right -->
+<button class="interactive-element border-2 border-outline-variant rounded-tr-[40px] rounded-tl-lg rounded-br-lg rounded-bl-lg hover:border-primary bg-surface flex flex-col items-center justify-center gap-1 focus:outline-none focus:ring-2 focus:ring-primary h-full w-full group" onclick="toggleQuarter(this)" type="button">
+<span class="font-label-md text-label-md text-on-surface-variant group-hover:text-primary transition-colors">FR</span>
+<span class="text-xs text-outline group-hover:text-primary transition-colors">Front Right</span>
+</button>
+<!-- Hind Left (Selected Default based on prompt) -->
+<button class="interactive-element border-2 border-error bg-error-container text-on-error-container rounded-bl-[40px] rounded-tl-lg rounded-br-lg rounded-tr-lg flex flex-col items-center justify-center gap-1 focus:outline-none focus:ring-2 focus:ring-primary h-full w-full" onclick="toggleQuarter(this)" type="button">
+<span class="font-headline-md text-headline-md font-bold">HL</span>
+<span class="font-label-sm text-label-sm">Hind Left</span>
+<span class="material-symbols-outlined icon-fill-1 text-[16px] mt-1">check_circle</span>
+</button>
+<!-- Hind Right -->
+<button class="interactive-element border-2 border-outline-variant rounded-br-[40px] rounded-tr-lg rounded-bl-lg rounded-tl-lg hover:border-primary bg-surface flex flex-col items-center justify-center gap-1 focus:outline-none focus:ring-2 focus:ring-primary h-full w-full group" onclick="toggleQuarter(this)" type="button">
+<span class="font-label-md text-label-md text-on-surface-variant group-hover:text-primary transition-colors">HR</span>
+<span class="text-xs text-outline group-hover:text-primary transition-colors">Hind Right</span>
+</button>
+</div>
+</div>
+<p class="text-center font-label-sm text-label-sm text-on-surface-variant mt-sm">Tap quadrants to select affected areas (Front of cow is top)</p>
+</div>
+</section>
+<!-- 3. Clinical Action & AMR Form -->
+<section class="flex flex-col gap-md">
+<h3 class="font-headline-md text-headline-md text-on-surface border-b border-outline-variant pb-2 mt-sm">Clinical Action Plan</h3>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md card-shadow flex flex-col gap-md">
+<!-- Treatment Type Radio -->
+<div>
+<label class="font-label-md text-label-md text-on-surface font-semibold block mb-sm">Treatment Protocol</label>
+<div class="flex flex-col gap-sm">
+<label class="flex items-start gap-3 p-3 border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-variant transition-colors group">
+<input class="mt-1 w-4 h-4 text-primary bg-surface border-outline-variant focus:ring-primary focus:ring-2" name="treatment_type" type="radio" value="supportive"/>
+<div>
+<div class="font-label-md text-label-md text-on-surface font-medium group-hover:text-primary transition-colors">Non-Antibiotic / Supportive Care</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant font-normal mt-0.5">NSAIDs, frequent stripping, fluid therapy</div>
+</div>
+</label>
+<label class="flex items-start gap-3 p-3 border-2 border-primary bg-primary-container/5 rounded-lg cursor-pointer transition-colors relative overflow-hidden">
+<input checked="" class="mt-1 w-4 h-4 text-primary bg-surface border-primary focus:ring-primary focus:ring-2" name="treatment_type" type="radio" value="antibiotic"/>
+<div>
+<div class="font-label-md text-label-md text-on-surface font-medium text-primary">Therapeutic Antibiotic Prescribed</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant font-normal mt-0.5">Requires AMR logging and withdrawal period</div>
+</div>
+</label>
+</div>
+</div>
+<!-- Conditional Antibiotic Fields (Visible when 'antibiotic' is selected) -->
+<div class="bg-surface p-md rounded border border-outline-variant flex flex-col gap-sm animate-fade-in" id="antibiotic-fields">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-sm">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="drug_name">Drug Formulation</label>
+<select class="font-body-md text-body-md text-on-surface bg-surface-container-lowest border-outline-variant rounded focus:border-primary focus:ring-1 focus:ring-primary px-3 py-2 outline-none w-full" id="drug_name">
+<option disabled="" value="">Select drug...</option>
+<option selected="" value="amoxicillin">Amoxicillin Clavulanate (Intramammary)</option>
+<option value="ceftiofur">Ceftiofur Hydrochloride</option>
+<option value="penicillin">Penicillin G Procaine</option>
+<option value="spectinomycin">Spectinomycin</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="dosage">Dosage &amp; Frequency</label>
+<input class="font-body-md text-body-md text-on-surface bg-surface-container-lowest border-outline-variant rounded focus:border-primary focus:ring-1 focus:ring-primary px-3 py-2 outline-none w-full" id="dosage" type="text" value="1 syringe/quarter q12h x3"/>
+</div>
+</div>
+<!-- Withdrawal Notice -->
+<div class="mt-sm bg-tertiary-container/10 border border-tertiary-container rounded p-3 flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary-container mt-0.5">lock_clock</span>
+<div>
+<p class="font-label-md text-label-md font-bold text-tertiary">Mandatory Milk Withdrawal Period: 72 Hours</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant font-normal">System Auto-Lock will prevent milk vat contribution until block clears.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Veterinarian Notes -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md card-shadow flex flex-col gap-sm">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md text-on-surface font-semibold" for="vet_notes">Clinical Observations</label>
+<button aria-label="Start voice typing" class="text-on-surface-variant hover:text-primary transition-colors p-1 rounded-full hover:bg-surface-variant" type="button">
+<span class="material-symbols-outlined">mic</span>
+</button>
+</div>
+<textarea class="font-body-md text-body-md text-on-surface bg-surface-container-lowest border-outline-variant rounded focus:border-primary focus:ring-1 focus:ring-primary px-3 py-2 outline-none w-full resize-y" id="vet_notes" placeholder="Add specific signs, temperament, or secondary conditions..." rows="3"></textarea>
+</section>
+</main>
+<!-- Bottom Action Area (Fixed) -->
+<div class="fixed bottom-0 left-0 w-full bg-surface-container-lowest border-t border-outline-variant px-margin-mobile md:px-margin-desktop py-md z-40 pb-safe card-shadow">
+<div class="max-w-[800px] mx-auto flex flex-col gap-2">
+<button class="w-full bg-[#0E7C7B] hover:bg-[#006161] text-white font-label-md text-label-md h-[48px] rounded-full flex items-center justify-center gap-2 transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" type="button">
+<span class="material-symbols-outlined text-[20px]">sync</span>
+                Confirm Diagnosis &amp; Sync Retraining Pipeline
+            </button>
+<p class="text-center text-xs text-on-surface-variant italic font-medium mt-1">
+                Submitting this verified field test updates the local herd calibration baseline.
+            </p>
+</div>
+</div>
+<!-- Spacer for fixed bottom area -->
+<div class="h-[120px] w-full"></div>
+<script>
+        // Simple interactions for prototype feel
+        
+        function selectCmt(selectedButton) {
+            // Get all buttons in the same container
+            const container = selectedButton.parentElement;
+            const buttons = container.querySelectorAll('button');
+            
+            // Reset all buttons
+            buttons.forEach(btn => {
+                btn.classList.remove('toggle-btn-active');
+                btn.classList.add('toggle-btn-inactive');
+            });
+            
+            // Set selected button active
+            selectedButton.classList.remove('toggle-btn-inactive');
+            selectedButton.classList.add('toggle-btn-active');
+        }
+
+        function toggleQuarter(button) {
+            const isSelected = button.classList.contains('border-error');
+            const labelSpan = button.querySelector('span.font-label-md, span.font-headline-md');
+            const subLabelSpan = button.querySelector('span.text-xs, span.font-label-sm');
+            const icon = button.querySelector('.material-symbols-outlined');
+            
+            if (isSelected) {
+                // Deselect
+                button.classList.remove('border-error', 'bg-error-container', 'text-on-error-container');
+                button.classList.add('border-outline-variant', 'bg-surface');
+                
+                labelSpan.classList.remove('font-headline-md', 'text-headline-md', 'font-bold');
+                labelSpan.classList.add('font-label-md', 'text-label-md', 'text-on-surface-variant', 'group-hover:text-primary');
+                
+                subLabelSpan.classList.remove('font-label-sm', 'text-label-sm');
+                subLabelSpan.classList.add('text-xs', 'text-outline', 'group-hover:text-primary');
+                
+                if (icon) icon.remove();
+                button.classList.add('hover:border-primary', 'group');
+            } else {
+                // Select
+                button.classList.remove('border-outline-variant', 'bg-surface', 'hover:border-primary', 'group');
+                button.classList.add('border-error', 'bg-error-container', 'text-on-error-container');
+                
+                labelSpan.classList.remove('font-label-md', 'text-label-md', 'text-on-surface-variant', 'group-hover:text-primary');
+                labelSpan.classList.add('font-headline-md', 'text-headline-md', 'font-bold');
+                
+                subLabelSpan.classList.remove('text-xs', 'text-outline', 'group-hover:text-primary');
+                subLabelSpan.classList.add('font-label-sm', 'text-label-sm');
+                
+                // Add icon
+                const checkIcon = document.createElement('span');
+                checkIcon.className = 'material-symbols-outlined icon-fill-1 text-[16px] mt-1';
+                checkIcon.textContent = 'check_circle';
+                button.appendChild(checkIcon);
+            }
+        }
+
+        // Radio button logic for showing/hiding antibiotic fields
+        const radioButtons = document.querySelectorAll('input[name="treatment_type"]');
+        const antibioticFields = document.getElementById('antibiotic-fields');
+        
+        radioButtons.forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                // Reset styling on parent labels
+                radioButtons.forEach(r => {
+                    const label = r.closest('label');
+                    if (r.checked) {
+                        label.classList.add('border-primary', 'bg-primary-container/5', 'border-2');
+                        label.classList.remove('border-outline-variant', 'hover:bg-surface-variant');
+                        label.querySelector('.font-label-md').classList.add('text-primary');
+                        label.querySelector('.font-label-md').classList.remove('text-on-surface');
+                    } else {
+                        label.classList.remove('border-primary', 'bg-primary-container/5', 'border-2');
+                        label.classList.add('border-outline-variant', 'hover:bg-surface-variant', 'border');
+                        label.querySelector('.font-label-md').classList.remove('text-primary');
+                        label.querySelector('.font-label-md').classList.add('text-on-surface');
+                    }
+                });
+
+                if (e.target.value === 'antibiotic') {
+                    antibioticFields.style.display = 'flex';
+                } else {
+                    antibioticFields.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cow #104 Health Profile - GoNidhan</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#2a1800",
+                    "on-primary-fixed-variant": "#00504f",
+                    "surface": "#f7f9fb",
+                    "primary-container": "#0e7c7b",
+                    "on-tertiary-fixed-variant": "#643f00",
+                    "secondary-container": "#bfd5fe",
+                    "secondary": "#495f82",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-surface": "#191c1e",
+                    "tertiary": "#794e00",
+                    "inverse-surface": "#2d3133",
+                    "primary-fixed": "#98f2f0",
+                    "on-background": "#191c1e",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "outline": "#6e7979",
+                    "primary-fixed-dim": "#7cd5d3",
+                    "on-primary-fixed": "#002020",
+                    "surface-tint": "#006a69",
+                    "tertiary-fixed": "#ffddb5",
+                    "primary": "#006161",
+                    "surface-container-high": "#e6e8ea",
+                    "error": "#ba1a1a",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#b1c7f0",
+                    "on-primary-container": "#c3fffd",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#3e4948",
+                    "surface-container-low": "#f2f4f6",
+                    "tertiary-container": "#9a6400",
+                    "on-secondary-fixed": "#001c3b",
+                    "tertiary-fixed-dim": "#ffb956",
+                    "outline-variant": "#bdc9c8",
+                    "secondary-fixed": "#d5e3ff",
+                    "surface-variant": "#e0e3e5",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#d8dadc",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#eceef0",
+                    "background": "#f7f9fb",
+                    "inverse-primary": "#7cd5d3",
+                    "on-secondary-container": "#465c7f",
+                    "on-secondary-fixed-variant": "#314769",
+                    "surface-bright": "#f7f9fb",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-tertiary-container": "#fff2e6",
+                    "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "margin-desktop": "48px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "base": "4px",
+                    "margin-mobile": "16px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "headline-lg": [
+                            "Inter"
+                    ],
+                    "label-md": [
+                            "Inter"
+                    ],
+                    "label-sm": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "headline-lg-mobile": [
+                            "Inter"
+                    ],
+                    "display-lg": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-md": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.01em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.03em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Subtle clinical shadows for cards */
+        .card-shadow {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        /* Custom progress bar styles */
+        .progress-bar-bg {
+            background-color: #f2f4f6;
+        }
+        .progress-bar-crimson {
+            background-color: #ba1a1a;
+        }
+        .progress-bar-amber {
+            background-color: #9a6400; /* Tertiary container / Amber proxy */
+        }
+        .progress-bar-green {
+            background-color: #0e7c7b; /* Deep Teal / Primary */
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased pb-24 md:pb-0 pt-16 md:pt-16">
+<!-- TopAppBar Component -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-sm">
+<!-- Back Button for Navigation (Sub-page context, but keeping TopAppBar for branding) -->
+<button class="md:hidden p-2 -ml-2 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="font-display-lg text-display-lg text-primary dark:text-primary-fixed text-lg font-bold">GoNidhan</div>
+</div>
+<!-- Desktop Navigation (Hidden on Mobile) -->
+<nav class="hidden md:flex items-center gap-xl h-full">
+<a class="h-full flex items-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-colors px-sm" href="#">Home</a>
+<a class="h-full flex items-center text-primary dark:text-primary-fixed font-bold border-b-2 border-primary hover:bg-surface-container-high transition-colors px-sm" href="#">Herd List</a>
+<a class="h-full flex items-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-colors px-sm" href="#">Alerts</a>
+<a class="h-full flex items-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-colors px-sm" href="#">Profile</a>
+</nav>
+<div class="flex items-center gap-sm">
+<button class="p-2 rounded-full text-primary dark:text-inverse-primary hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="bluetooth_searching">bluetooth_searching</span>
+</button>
+<button class="p-2 rounded-full text-primary dark:text-inverse-primary hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<img alt="Farmer Profile" class="w-8 h-8 rounded-full ml-xs object-cover border border-outline-variant" data-alt="A small, circular profile picture of a dairy farmer wearing a cap, softly lit against a bright, modern agricultural background. Clean, professional style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqIQNOuL4x4KUjz_KKtHU_lHzHHKRE5BEQP1TdEaZXgLCjToO5uieK3gmNFv8nM9AtPJxGg1gMPfJWL_Ey-9URLyVU2KNVRycqE8bCDl4m8CO9BWsTsZVvlDrtyGpz0XYfSjMeFifcfKirFD8C-wVwivnldUPObfYiGHvtoq_MNYKdLHYn804_i--zHmlyfIQdbUvbFpinGBqJzm4FHCbwKhpgcCtf28qFLc-UnjgAfOokR3REnKT46Q"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-7xl mx-auto p-margin-mobile md:p-margin-desktop grid grid-cols-1 md:grid-cols-12 gap-md md:gap-gutter">
+<!-- 1. Animal Profile Card -->
+<section class="col-span-1 md:col-span-12 bg-surface-container-lowest rounded-xl border border-outline-variant card-shadow p-md mb-sm flex flex-col md:flex-row md:items-center justify-between gap-md border-l-4 border-l-error">
+<div class="flex items-start md:items-center gap-md">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center shrink-0 border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="cruelty_free" style="font-size: 32px;">cruelty_free</span>
+</div>
+<div>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-xs">Cow #104</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Tag: #IN-MH-2026-104</p>
+<p class="font-label-md text-label-md text-on-surface-variant mt-xs">Gir Cattle • 2nd Lactation • DIM: 84</p>
+</div>
+</div>
+<div class="bg-error-container text-on-error-container rounded-lg p-sm px-md flex flex-col items-center justify-center self-start md:self-center">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-bold">Status</span>
+<span class="font-headline-md text-headline-md font-bold mt-xs">High Risk</span>
+</div>
+</section>
+<!-- 2. Radial Risk Gauge & 3. Longitudinal Risk Trend Chart Container (Bento Layout) -->
+<div class="col-span-1 md:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Radial Risk Gauge -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant card-shadow p-lg flex flex-col items-center justify-center relative overflow-hidden">
+<h2 class="font-headline-md text-headline-md text-on-surface self-start w-full mb-lg border-b border-surface-container pb-sm">Mastitis Risk Forecast</h2>
+<!-- Simulated Radial Gauge using SVG -->
+<div class="relative w-64 h-32 flex justify-center items-end overflow-hidden mb-md">
+<!-- Background Arc -->
+<svg class="w-full h-full absolute bottom-0" viewbox="0 0 100 50">
+<path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#e0e3e5" stroke-linecap="round" stroke-width="12"></path>
+<!-- Colored Arc (Gradient approximation) -->
+<path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="url(#riskGradient)" stroke-dasharray="125" stroke-dashoffset="20" stroke-linecap="round" stroke-width="12"></path>
+<defs>
+<lineargradient id="riskGradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#0e7c7b"></stop> <!-- Green/Teal -->
+<stop offset="50%" stop-color="#9a6400"></stop> <!-- Amber -->
+<stop offset="100%" stop-color="#ba1a1a"></stop> <!-- Red -->
+</lineargradient>
+</defs>
+<!-- Needle -->
+<g transform="rotate(65 50 50)"> <!-- 65 degrees for roughly 84% -->
+<line stroke="#191c1e" stroke-linecap="round" stroke-width="2" x1="50" x2="20" y1="50" y2="50"></line>
+<circle cx="50" cy="50" fill="#191c1e" r="3"></circle>
+</g>
+</svg>
+<div class="absolute bottom-0 text-center flex flex-col items-center translate-y-4 bg-surface-container-lowest px-md pb-xs pt-xs rounded-t-xl">
+<span class="font-display-lg text-display-lg text-error leading-none">84%</span>
+<span class="font-label-sm text-label-sm text-error uppercase font-bold tracking-widest mt-xs">Subclinical</span>
+</div>
+</div>
+<div class="mt-lg flex items-center gap-xs bg-error-container/30 text-error px-md py-xs rounded-full">
+<span class="material-symbols-outlined text-error" data-icon="trending_up" style="font-size: 16px;">trending_up</span>
+<span class="font-label-md text-label-md font-semibold">+22% rise since Tuesday</span>
+</div>
+</section>
+<!-- Longitudinal Risk Trend Chart -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant card-shadow p-lg flex flex-col h-full">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-md border-b border-surface-container pb-sm flex justify-between items-center">
+                    14-Day Trajectory
+                    <span class="font-label-sm text-label-sm text-on-surface-variant font-normal bg-surface px-2 py-1 rounded">vs. Baseline</span>
+</h2>
+<!-- SVG Line Chart Mockup -->
+<div class="flex-grow w-full relative min-h-[200px] mt-sm">
+<!-- Y Axis Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+<div class="border-t border-outline-variant/30 w-full h-0"></div>
+<div class="border-t border-error/50 w-full h-0 relative"><span class="absolute -top-4 right-0 text-[10px] text-error font-semibold">Threshold</span></div>
+<div class="border-t border-outline-variant/30 w-full h-0"></div>
+<div class="border-t border-outline-variant/30 w-full h-0"></div>
+</div>
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 50">
+<!-- Baseline Threshold Line (Dashed) -->
+<line opacity="0.7" stroke="#ba1a1a" stroke-dasharray="2 2" stroke-width="0.5" x1="0" x2="100" y1="15" y2="15"></line>
+<!-- Predictive Trend Line -->
+<path d="M 0 45 Q 15 40, 30 42 T 60 30 T 80 10 T 100 5" fill="none" stroke="#0e7c7b" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+<!-- Area under curve (gradient) -->
+<path d="M 0 45 Q 15 40, 30 42 T 60 30 T 80 10 T 100 5 L 100 50 L 0 50 Z" fill="url(#areaGradient)" opacity="0.1"></path>
+<defs>
+<lineargradient id="areaGradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#0e7c7b" stop-opacity="1"></stop>
+<stop offset="100%" stop-color="#0e7c7b" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Data Points -->
+<circle class="animate-pulse" cx="80" cy="10" fill="#ba1a1a" r="1.5"></circle>
+<circle cx="100" cy="5" fill="#ba1a1a" r="1.5"></circle>
+</svg>
+<!-- X Axis Labels -->
+<div class="absolute bottom-[-24px] left-0 w-full flex justify-between text-label-sm text-on-surface-variant font-label-sm px-1">
+<span>-7d</span>
+<span>Now</span>
+<span>+7d</span>
+</div>
+</div>
+</section>
+</div>
+<!-- 4. Contributing Factor Decomposition -->
+<section class="col-span-1 md:col-span-12 bg-surface-container-lowest rounded-xl border border-outline-variant card-shadow p-lg mt-md">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-lg border-b border-surface-container pb-sm">Primary Biological Deviations</h2>
+<div class="flex flex-col gap-lg">
+<!-- Electrical Conductivity Row -->
+<div class="flex flex-col">
+<div class="flex justify-between items-end mb-xs">
+<div class="flex items-center gap-sm text-on-surface">
+<span class="material-symbols-outlined text-error" data-icon="electric_bolt" style="font-size: 20px;">electric_bolt</span>
+<span class="font-label-md text-label-md font-semibold">Electrical Conductivity</span>
+</div>
+<span class="font-label-sm text-label-sm text-error font-bold">+18% over personal baseline</span>
+</div>
+<div class="h-2 w-full progress-bar-bg rounded-full overflow-hidden">
+<div class="h-full progress-bar-crimson rounded-full" style="width: 80%;"></div>
+</div>
+</div>
+<!-- Milk Yield Row -->
+<div class="flex flex-col">
+<div class="flex justify-between items-end mb-xs">
+<div class="flex items-center gap-sm text-on-surface">
+<span class="material-symbols-outlined text-tertiary-container" data-icon="water_drop" style="font-size: 20px;">water_drop</span>
+<span class="font-label-md text-label-md font-semibold">Milk Yield</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary-container font-bold">-14% 48h drop</span>
+</div>
+<div class="h-2 w-full progress-bar-bg rounded-full overflow-hidden">
+<div class="h-full progress-bar-amber rounded-full" style="width: 65%;"></div>
+</div>
+</div>
+<!-- Rumination Row -->
+<div class="flex flex-col">
+<div class="flex justify-between items-end mb-xs">
+<div class="flex items-center gap-sm text-on-surface">
+<span class="material-symbols-outlined text-tertiary-container" data-icon="psychology" style="font-size: 20px;">psychology</span>
+<span class="font-label-md text-label-md font-semibold">Rumination</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary-container font-bold">-35 mins/day</span>
+</div>
+<div class="h-2 w-full progress-bar-bg rounded-full overflow-hidden">
+<div class="h-full progress-bar-amber rounded-full" style="width: 45%;"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- 5. Action Footer (Sticky CTA) -->
+<div class="fixed bottom-0 md:bottom-auto md:top-24 right-0 md:right-margin-desktop w-full md:w-auto p-margin-mobile md:p-0 z-40 mb-16 md:mb-0">
+<button class="w-full md:w-auto bg-primary-container text-on-primary font-headline-md text-headline-md py-4 px-xl rounded-xl shadow-lg hover:bg-primary transition-colors flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined" data-icon="calendar_add_on">calendar_add_on</span>
+            Schedule Field CMT Confirmation
+        </button>
+</div>
+<!-- BottomNavBar Component (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-surface-container-lowest dark:bg-inverse-surface shadow-sm rounded-t-xl pb-6">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-colors w-16 h-12" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="font-label-md text-label-md text-[10px]">Home</span>
+</a>
+<!-- "Herd List" maps best to navigating individual cows -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 transition-all duration-200 scale-90 w-20 h-14" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="group" data-weight="fill" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-md text-label-md text-[10px] font-bold">Herd List</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-colors w-16 h-12" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="warning">warning</span>
+<span class="font-label-md text-label-md text-[10px]">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-colors w-16 h-12" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="font-label-md text-label-md text-[10px]">Profile</span>
+</a>
+</nav>
+</body></html>

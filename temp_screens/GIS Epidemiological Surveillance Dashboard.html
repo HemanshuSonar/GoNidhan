@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GoNidhan GIS Epidemiological Surveillance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "tertiary-fixed-dim": "#ffb956",
+                  "primary-fixed-dim": "#7cd5d3",
+                  "surface-container-high": "#e6e8ea",
+                  "error": "#ba1a1a",
+                  "secondary-container": "#bfd5fe",
+                  "on-tertiary": "#ffffff",
+                  "tertiary-fixed": "#ffddb5",
+                  "on-surface-variant": "#3e4948",
+                  "inverse-on-surface": "#eff1f3",
+                  "on-primary-fixed-variant": "#00504f",
+                  "error-container": "#ffdad6",
+                  "tertiary-container": "#9a6400",
+                  "surface-container-highest": "#e0e3e5",
+                  "on-error": "#ffffff",
+                  "surface-container-low": "#f2f4f6",
+                  "surface-dim": "#d8dadc",
+                  "on-secondary": "#ffffff",
+                  "primary-container": "#0e7c7b",
+                  "outline": "#6e7979",
+                  "on-surface": "#191c1e",
+                  "on-tertiary-fixed": "#2a1800",
+                  "tertiary": "#794e00",
+                  "on-primary": "#ffffff",
+                  "surface-bright": "#f7f9fb",
+                  "on-primary-container": "#c3fffd",
+                  "on-tertiary-fixed-variant": "#643f00",
+                  "surface-container-lowest": "#ffffff",
+                  "secondary-fixed": "#d5e3ff",
+                  "on-secondary-fixed-variant": "#314769",
+                  "background": "#f7f9fb",
+                  "primary-fixed": "#98f2f0",
+                  "on-error-container": "#93000a",
+                  "surface-tint": "#006a69",
+                  "outline-variant": "#bdc9c8",
+                  "on-tertiary-container": "#fff2e6",
+                  "secondary": "#495f82",
+                  "surface-container": "#eceef0",
+                  "surface": "#f7f9fb",
+                  "inverse-surface": "#2d3133",
+                  "on-background": "#191c1e",
+                  "surface-variant": "#e0e3e5",
+                  "primary": "#006161",
+                  "on-secondary-container": "#465c7f",
+                  "on-primary-fixed": "#002020",
+                  "inverse-primary": "#7cd5d3",
+                  "on-secondary-fixed": "#001c3b",
+                  "secondary-fixed-dim": "#b1c7f0"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "margin-mobile": "16px",
+                  "base": "4px",
+                  "gutter": "16px",
+                  "md": "16px",
+                  "lg": "24px",
+                  "xs": "4px",
+                  "xl": "32px",
+                  "margin-desktop": "48px",
+                  "sm": "8px"
+          },
+          "fontFamily": {
+                  "label-md": ["Inter"],
+                  "headline-md": ["Inter"],
+                  "headline-lg-mobile": ["Inter"],
+                  "label-sm": ["Inter"],
+                  "headline-lg": ["Inter"],
+                  "body-md": ["Inter"],
+                  "body-lg": ["Inter"],
+                  "display-lg": ["Inter"]
+          },
+          "fontSize": {
+                  "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                  "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                  "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                  "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600"}],
+                  "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                  "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                  "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                  "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+          }
+        },
+      }
+    }
+  </script>
+<style>
+    body { font-family: 'Inter', sans-serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .status-green { border-left: 4px solid #10b981; }
+    .status-amber { border-left: 4px solid #f59e0b; }
+    .status-red { border-left: 4px solid #ef4444; }
+    .status-blue { border-left: 4px solid #3b82f6; }
+  </style>
+</head>
+<body class="bg-background text-on-background h-screen flex flex-col overflow-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface-container-highest text-primary font-headline-md docked full-width top-0 border-b border-outline-variant flat no shadows transition-colors duration-200 flex justify-between items-center w-full px-lg h-16 shrink-0 z-10">
+<div class="flex items-center gap-md">
+<img alt="GoNidhan Logo" class="w-8 h-8 rounded-DEFAULT" src="https://lh3.googleusercontent.com/aida/AEtjO1UtsWnWYxb85QTySKNS5GoaLMbbpxJDYFlUTZ5pku-dbF9uqOhGxglHmpcauu4Kt1dc7gXCjebSQRLDyym69ZYYvksQqBP-PLh8DEAdkIsVSAS0LRSy6WJI4vULNE6KbUpjUCFcrz8h1u-Jhko251n5ku1vtwlDDAFEU7Qqy1ckwhGK38bbYMJ1VnHu0hDNOEyMGI_N11CZp74A_zq6o825Hbdl18dzfCWckJO70kLm2QOfLZ9gCk2cemVS"/>
+<span class="font-display-lg text-display-lg font-bold text-primary" style="font-size: 24px; line-height: 32px;">BovineSurveillance Pro</span>
+</div>
+<!-- Top Nav Links (Desktop) -->
+<nav class="hidden md:flex items-center gap-md">
+<a class="text-on-surface-variant hover:bg-surface-container-low px-md py-sm rounded-lg transition-colors duration-200 flex items-center gap-sm" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span> Explore
+      </a>
+<a class="text-primary border-b-2 border-primary px-md py-sm transition-colors duration-200 flex items-center gap-sm font-bold" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span> Map View
+      </a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:bg-surface-container-low p-sm rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-sm rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-sm rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="bg-primary-container text-on-primary-container font-label-md px-md py-sm rounded-lg hover:bg-surface-tint transition-colors duration-200 ml-sm hidden md:block">
+        Export Data
+      </button>
+<img class="w-8 h-8 rounded-full ml-sm object-cover border border-outline-variant" data-alt="A professional headshot of a female agricultural scientist in a bright, modern clinical setting. She wears a clean white lab coat over a light blue shirt. The lighting is high-key and crisp, conveying trust, expertise, and precision. Soft-focus background of high-tech laboratory equipment. High-contrast corporate portrait style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6rJ0yyxgNVyHW2pxHy3Xmt-MFVUA0H_zp4OvRiz-6l3ouDsK5_b3NVCth0bKS5EFungyVm8ij761CARuHjsIvgWp43ydMc85jO7qQlpyw6wViEbSYN4DNt6IDp2ltrfgQq6onf6YRhvHuWA86d3JSt5Rt8dqOYg8IKc26K7OpdaV4YXPHtCogax5GFPTLlkaZ9edCJisf5uaBePUzODzqSQqkTgLzTe4rR2uNJjr32TPHKrMJgmx6yA"/>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col bg-surface-container-low text-primary font-label-md docked left-0 h-full w-64 border-r border-outline-variant flat no shadows transition-all py-lg shrink-0 z-10 overflow-y-auto">
+<div class="px-md mb-lg">
+<div class="flex items-center gap-md mb-sm">
+<img class="w-10 h-10 rounded-DEFAULT border border-outline-variant bg-white p-xs object-contain" data-alt="A minimalist vector logo representing a dairy cooperative. It features abstract interconnected nodes forming a cow's head silhouette, rendered in deep teal and slate grey on a pure white background. The style is modern corporate, precise, and tech-forward, suitable for a health-tech dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOSI08QcWWmtZufcjLOpRwQ4GdmoHCdZYGyqxsefgn4bqrnanC9nJkKOm61xBJSFRXZZEKWVvjw1qApdfad4ZLxm5gvwuj5_VNlWy3-1O1WgRBbSieK7gNRyxI5O0dGIhdasJUn2IbT8rpvKbhfKF6MNuPaV-37K2V2AKlPD9L4exDps3cQZAAtLxqrBXVq1_-OODSBAZz_Buq4mw2dmnSHYvvE8RhSfawUCKGPBhbjsEAkIhsIW0Vxg"/>
+<div>
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface text-sm">GIS Dashboard</h2>
+<p class="font-label-sm text-on-surface-variant text-xs">Regional Surveillance</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-sm space-y-xs">
+<a class="bg-secondary-container text-on-secondary-container font-bold rounded-lg flex items-center gap-md px-md py-sm transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="map" data-weight="fill" style="font-variation-settings: 'FILL' 1;">map</span> Map View
+        </a>
+<a class="text-on-surface-variant hover:bg-surface-container-high px-md py-sm rounded-lg flex items-center gap-md transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span> Regional Analytics
+        </a>
+<a class="text-on-surface-variant hover:bg-surface-container-high px-md py-sm rounded-lg flex items-center gap-md transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="agriculture">agriculture</span> Farm Inventory
+        </a>
+<a class="text-on-surface-variant hover:bg-surface-container-high px-md py-sm rounded-lg flex items-center gap-md transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="warning">warning</span> Alert History
+        </a>
+<a class="text-on-surface-variant hover:bg-surface-container-high px-md py-sm rounded-lg flex items-center gap-md transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span> Reports
+        </a>
+</nav>
+<div class="px-md mt-auto pt-lg space-y-sm">
+<button class="w-full bg-primary-container text-on-primary-container font-label-md py-sm rounded-lg hover:bg-surface-tint transition-colors duration-200 flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span> Add New Observation
+        </button>
+<div class="border-t border-outline-variant pt-sm mt-sm space-y-xs">
+<a class="text-on-surface-variant hover:bg-surface-container-high px-md py-sm rounded-lg flex items-center gap-md transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span> Support
+          </a>
+<a class="text-on-surface-variant hover:bg-surface-container-high px-md py-sm rounded-lg flex items-center gap-md transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span> Sign Out
+          </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden bg-surface">
+<!-- Top Metrics Banner -->
+<div class="p-md grid grid-cols-2 md:grid-cols-4 gap-md shrink-0 bg-surface-bright z-10 shadow-[0_2px_4px_rgba(0,0,0,0.02)]">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest p-md rounded-lg border border-outline-variant shadow-sm status-blue flex flex-col justify-between hover:border-primary transition-colors cursor-pointer group">
+<p class="font-label-sm text-on-surface-variant mb-xs flex items-center justify-between">
+            Active Monitored Herds
+            <span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[16px]" data-icon="monitoring">monitoring</span>
+</p>
+<p class="font-headline-md text-on-surface">1,420</p>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest p-md rounded-lg border border-outline-variant shadow-sm status-amber flex flex-col justify-between hover:border-primary transition-colors cursor-pointer group">
+<p class="font-label-sm text-on-surface-variant mb-xs flex items-center justify-between">
+            Early Alerts (Last 14d)
+            <span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[16px]" data-icon="warning">warning</span>
+</p>
+<div class="flex items-end gap-sm">
+<p class="font-headline-md text-on-surface">86</p>
+<span class="bg-error-container text-on-error-container font-label-sm px-2 py-0.5 rounded-full text-[10px] mb-1 flex items-center"><span class="material-symbols-outlined text-[12px] mr-1" data-icon="trending_up">trending_up</span>12%</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest p-md rounded-lg border border-outline-variant shadow-sm status-red flex flex-col justify-between hover:border-primary transition-colors cursor-pointer group">
+<p class="font-label-sm text-on-surface-variant mb-xs flex items-center justify-between">
+            CMT Confirmed Subclinical
+            <span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[16px]" data-icon="biotech">biotech</span>
+</p>
+<p class="font-headline-md text-on-surface">72</p>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container-lowest p-md rounded-lg border border-outline-variant shadow-sm status-green flex flex-col justify-between hover:border-primary transition-colors cursor-pointer group">
+<p class="font-label-sm text-on-surface-variant mb-xs flex items-center justify-between">
+            Est. Milk Loss Prevented
+            <span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[16px]" data-icon="savings">savings</span>
+</p>
+<p class="font-headline-md text-on-surface">₹14.2 L</p>
+</div>
+</div>
+<!-- Map & Side Panels Container -->
+<div class="flex-1 flex overflow-hidden relative">
+<!-- Left Panel: Filters -->
+<div class="w-72 bg-surface-container-lowest border-r border-outline-variant p-md flex flex-col gap-lg overflow-y-auto z-10 shadow-[2px_0_4px_rgba(0,0,0,0.02)] hidden lg:flex">
+<h3 class="font-headline-sm text-on-surface font-semibold flex items-center gap-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="filter_alt">filter_alt</span> Surveillance Filters
+          </h3>
+<div class="space-y-md">
+<div>
+<label class="block font-label-sm text-on-surface-variant mb-xs">Region Hierarchy</label>
+<select class="w-full bg-surface border border-outline-variant rounded-md px-sm py-sm font-body-sm text-on-surface focus:ring-1 focus:ring-primary focus:border-primary mb-sm">
+<option>Maharashtra (State)</option>
+</select>
+<select class="w-full bg-surface border border-outline-variant rounded-md px-sm py-sm font-body-sm text-on-surface focus:ring-1 focus:ring-primary focus:border-primary mb-sm">
+<option>Pune (District)</option>
+</select>
+<select class="w-full bg-surface border border-outline-variant rounded-md px-sm py-sm font-body-sm text-on-surface focus:ring-1 focus:ring-primary focus:border-primary mb-sm">
+<option>Shirur (Block)</option>
+</select>
+</div>
+<div>
+<label class="block font-label-sm text-on-surface-variant mb-xs">Breed Type</label>
+<div class="flex gap-sm">
+<button class="flex-1 border border-primary bg-primary-container text-on-primary-container font-label-sm py-sm rounded-md">All</button>
+<button class="flex-1 border border-outline-variant text-on-surface font-label-sm py-sm rounded-md hover:bg-surface-container-low transition-colors">Indigenous</button>
+<button class="flex-1 border border-outline-variant text-on-surface font-label-sm py-sm rounded-md hover:bg-surface-container-low transition-colors">Crossbred</button>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-on-surface-variant mb-xs">Temporal Range (Days)</label>
+<input class="w-full accent-primary h-1 bg-surface-container-high rounded-full appearance-none" max="30" min="1" type="range" value="14"/>
+<div class="flex justify-between mt-1">
+<span class="font-label-sm text-on-surface-variant text-[10px]">1d</span>
+<span class="font-label-sm text-primary font-bold text-[12px]">14d</span>
+<span class="font-label-sm text-on-surface-variant text-[10px]">30d</span>
+</div>
+</div>
+</div>
+<button class="mt-auto w-full border border-outline-variant text-on-surface font-label-md py-sm rounded-lg hover:bg-surface-container-low transition-colors flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="refresh">refresh</span> Reset Filters
+          </button>
+</div>
+<!-- Main Map Area -->
+<div class="flex-1 relative bg-surface-dim">
+<!-- Map Image Placeholder -->
+<div class="absolute inset-0 bg-cover bg-center w-full h-full" data-alt="A high-fidelity, professional geospatial map visualizing a rural dairy cluster in the Shirur/Pune region. The map style is modern and light-themed, featuring detailed terrain topography, road networks, and agricultural plot boundaries in muted slate and pale green tones. Overlaid on the map is a semi-transparent risk density heatmap using professional green, amber, and deep red gradients to indicate epidemiological hotspots. There are sharp, technical user interface elements overlaid: distinct interactive farm pin markers with small numeric badges. The overall aesthetic is rigorous, medical-grade, and diagnostic." data-location="Shirur, Pune" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCYS1UQSQ3cFVXSfAaxFRPN2k5-X2whITNtH4paAvN5uCuZZ7hHkdVhWzj88DwD-KM2lGpsandk0AyNmfkF0sp3avC1OYQhWSyKeUtkZLGjwRCCiZ3AHBfV7kksU0WkpIe2-taqbQv4mmqHYJhyPJ_e8rV5Go0c7xja9YIYt1Sa0BOUm2Pjq6KapBMz4o1uobPvg5wVOyNMuBhf2cRXXxRBa46YfpeyC7EWd4J4PZuYur11FkJNwZGh9w')"></div>
+<!-- Overlay UI Controls -->
+<div class="absolute top-md right-md flex flex-col gap-sm">
+<button class="bg-surface-container-lowest p-sm rounded-md border border-outline-variant shadow-sm hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-on-surface" data-icon="layers">layers</span>
+</button>
+<button class="bg-surface-container-lowest p-sm rounded-md border border-outline-variant shadow-sm hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-on-surface" data-icon="my_location">my_location</span>
+</button>
+<div class="flex flex-col bg-surface-container-lowest rounded-md border border-outline-variant shadow-sm overflow-hidden mt-sm">
+<button class="p-sm hover:bg-surface-container-low transition-colors border-b border-outline-variant">
+<span class="material-symbols-outlined text-on-surface" data-icon="add">add</span>
+</button>
+<button class="p-sm hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-on-surface" data-icon="remove">remove</span>
+</button>
+</div>
+</div>
+<!-- Map Legend -->
+<div class="absolute bottom-md left-md bg-surface-container-lowest p-sm rounded-lg border border-outline-variant shadow-sm">
+<p class="font-label-sm text-on-surface-variant mb-2">Risk Density (SCC/ml)</p>
+<div class="flex items-center gap-xs">
+<div class="w-16 h-2 bg-gradient-to-r from-emerald-400 via-amber-400 to-red-500 rounded-full"></div>
+</div>
+<div class="flex justify-between mt-1 text-[10px] text-on-surface-variant font-label-sm">
+<span>&lt; 200k</span>
+<span>&gt; 500k</span>
+</div>
+</div>
+</div>
+<!-- Right Panel: Surveillance Stream -->
+<div class="w-80 bg-surface-container-lowest border-l border-outline-variant flex flex-col z-10 shadow-[-2px_0_4px_rgba(0,0,0,0.02)] hidden xl:flex">
+<div class="p-md border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<h3 class="font-headline-sm text-on-surface font-semibold flex items-center gap-sm">
+<span class="material-symbols-outlined text-[20px] text-primary" data-icon="stream">stream</span> Alert Feed
+             </h3>
+<span class="bg-error-container text-on-error-container font-label-sm px-2 py-0.5 rounded-full text-[10px] animate-pulse">Live</span>
+</div>
+<div class="flex-1 overflow-y-auto p-md space-y-md">
+<!-- Feed Item 1 (High Priority) -->
+<div class="border border-error-container bg-surface-container-lowest rounded-lg p-sm relative overflow-hidden group hover:border-error transition-colors cursor-pointer">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error"></div>
+<div class="pl-sm">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-label-sm text-error font-bold flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" data-icon="warning">warning</span> Anomaly Spike</span>
+<span class="font-label-sm text-on-surface-variant text-[10px]">2m ago</span>
+</div>
+<p class="font-body-sm text-on-surface text-sm mb-sm leading-tight">Block Shirur showing 18% spike in subclinical EC anomalies over 48 hours.</p>
+<div class="flex gap-2">
+<span class="bg-surface-container-low text-on-surface-variant font-label-sm px-2 py-0.5 rounded text-[10px]">Shirur</span>
+<span class="bg-surface-container-low text-on-surface-variant font-label-sm px-2 py-0.5 rounded text-[10px]">Crossbred</span>
+</div>
+</div>
+</div>
+<!-- Feed Item 2 (Medium Priority) -->
+<div class="border border-outline-variant bg-surface-container-lowest rounded-lg p-sm relative overflow-hidden group hover:border-tertiary-fixed-dim transition-colors cursor-pointer">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-tertiary-fixed-dim"></div>
+<div class="pl-sm">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-label-sm text-tertiary-container font-bold flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" data-icon="info">info</span> CMT Verified</span>
+<span class="font-label-sm text-on-surface-variant text-[10px]">45m ago</span>
+</div>
+<p class="font-body-sm text-on-surface text-sm mb-sm leading-tight">Farm ID: 4920 - 3 consecutive positive CMT tests logged.</p>
+<div class="flex gap-2">
+<span class="bg-surface-container-low text-on-surface-variant font-label-sm px-2 py-0.5 rounded text-[10px]">Village Karde</span>
+</div>
+</div>
+</div>
+<!-- Feed Item 3 (System) -->
+<div class="border border-outline-variant bg-surface-container-lowest rounded-lg p-sm relative overflow-hidden group hover:border-primary transition-colors cursor-pointer">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="pl-sm">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-label-sm text-primary font-bold flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" data-icon="sync">sync</span> Data Sync</span>
+<span class="font-label-sm text-on-surface-variant text-[10px]">2h ago</span>
+</div>
+<p class="font-body-sm text-on-surface text-sm leading-tight">Batch integration of weekly milk yield records completed.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

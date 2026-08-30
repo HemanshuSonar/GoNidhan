@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GoNidhan - Authentication</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed-variant": "#314769",
+                    "on-secondary-fixed": "#001c3b",
+                    "tertiary-container": "#9a6400",
+                    "on-surface": "#191c1e",
+                    "surface-dim": "#d8dadc",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#eff1f3",
+                    "secondary-fixed": "#d5e3ff",
+                    "tertiary-fixed-dim": "#ffb956",
+                    "secondary-container": "#bfd5fe",
+                    "on-error": "#ffffff",
+                    "on-secondary-container": "#465c7f",
+                    "surface": "#f7f9fb",
+                    "primary-fixed-dim": "#7cd5d3",
+                    "tertiary-fixed": "#ffddb5",
+                    "surface-bright": "#f7f9fb",
+                    "surface-container-highest": "#e0e3e5",
+                    "surface-container-high": "#e6e8ea",
+                    "secondary": "#495f82",
+                    "surface-container-low": "#f2f4f6",
+                    "inverse-surface": "#2d3133",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#b1c7f0",
+                    "inverse-primary": "#7cd5d3",
+                    "on-primary-fixed-variant": "#00504f",
+                    "surface-variant": "#e0e3e5",
+                    "on-tertiary-fixed": "#2a1800",
+                    "on-surface-variant": "#3e4948",
+                    "on-tertiary-container": "#fff2e6",
+                    "on-background": "#191c1e",
+                    "on-tertiary": "#ffffff",
+                    "surface-tint": "#006a69",
+                    "tertiary": "#794e00",
+                    "on-primary-fixed": "#002020",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#bdc9c8",
+                    "primary-container": "#0e7c7b",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "primary": "#006161",
+                    "outline": "#6e7979",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#c3fffd",
+                    "background": "#f7f9fb",
+                    "on-tertiary-fixed-variant": "#643f00",
+                    "primary-fixed": "#98f2f0",
+                    "surface-container": "#eceef0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "48px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "xs": "4px",
+                    "gutter": "16px",
+                    "lg": "24px",
+                    "margin-mobile": "16px",
+                    "sm": "8px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "label-md": [
+                            "Inter"
+                    ],
+                    "display-lg": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "headline-lg": [
+                            "Inter"
+                    ],
+                    "label-sm": [
+                            "Inter"
+                    ],
+                    "headline-lg-mobile": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "label-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.01em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-md": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.03em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        /* Custom styles to handle specific interactive elements without bloating HTML too much */
+        .role-card.active {
+            border-color: #0E7C7B;
+            background-color: #f0fdfa; /* A very light teal tint */
+        }
+        .role-card.active .check-icon {
+            opacity: 1;
+        }
+        .role-card:not(.active) .check-icon {
+            opacity: 0;
+        }
+        .email-login-section {
+            display: none;
+        }
+        .email-login-section.open {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-on-surface min-h-screen flex flex-col font-body-md">
+<!-- Top Navigation (Shell logic applies: Transactional, but requested in prompt, so rendering minimally) -->
+<header class="bg-surface docked full-width top-0 w-full px-margin-mobile md:px-margin-desktop py-md max-w-7xl mx-auto flex justify-between items-center transition-all duration-200">
+<div class="text-headline-md font-headline-md font-bold text-primary">
+            GoNidhan
+        </div>
+<div class="relative group">
+<button class="flex items-center gap-sm text-on-surface-variant hover:text-primary-container transition-colors focus:outline-none">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+<span class="font-label-md text-label-md hidden sm:inline">English</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<!-- Language Dropdown -->
+<div class="absolute right-0 mt-2 w-48 bg-surface-container-lowest rounded-md shadow-lg py-1 z-10 hidden group-hover:block border border-outline-variant">
+<a class="block px-4 py-2 text-sm text-on-surface hover:bg-surface-container-low font-label-md" href="#">English</a>
+<a class="block px-4 py-2 text-sm text-on-surface hover:bg-surface-container-low font-label-md" href="#">हिंदी (Hindi)</a>
+<a class="block px-4 py-2 text-sm text-on-surface hover:bg-surface-container-low font-label-md" href="#">मराठी (Marathi)</a>
+<a class="block px-4 py-2 text-sm text-on-surface hover:bg-surface-container-low font-label-md" href="#">ગુજરાતી (Gujarati)</a>
+<a class="block px-4 py-2 text-sm text-on-surface hover:bg-surface-container-low font-label-md" href="#">ਪੰਜਾਬੀ (Punjabi)</a>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow flex flex-col items-center justify-center px-margin-mobile md:px-margin-desktop py-xl">
+<!-- Branding Section -->
+<div class="text-center mb-xl">
+<img alt="GoNidhan Logo" class="h-24 mx-auto mb-md" src="https://lh3.googleusercontent.com/aida/AEtjO1UtsWnWYxb85QTySKNS5GoaLMbbpxJDYFlUTZ5pku-dbF9uqOhGxglHmpcauu4Kt1dc7gXCjebSQRLDyym69ZYYvksQqBP-PLh8DEAdkIsVSAS0LRSy6WJI4vULNE6KbUpjUCFcrz8h1u-Jhko251n5ku1vtwlDDAFEU7Qqy1ckwhGK38bbYMJ1VnHu0hDNOEyMGI_N11CZp74A_zq6o825Hbdl18dzfCWckJO70kLm2QOfLZ9gCk2cemVS"/>
+<h1 class="text-headline-lg font-headline-lg text-on-surface">Secure Access</h1>
+<p class="text-body-md font-body-md text-on-surface-variant mt-sm">National Bovine Predictive Health Platform</p>
+</div>
+<!-- Role Selection -->
+<div class="w-full max-w-2xl mb-lg">
+<p class="font-label-md text-label-md text-on-surface-variant mb-md text-center">Select your role to continue</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-md" id="role-grid">
+<!-- Role Card: Farmer -->
+<button class="role-card active relative bg-surface-container-lowest border border-primary-container rounded-lg p-md text-left transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-container flex items-start gap-md" onclick="selectRole(this)">
+<div class="bg-primary-container/10 p-sm rounded-full text-primary-container">
+<span class="material-symbols-outlined" data-icon="agriculture">agriculture</span>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-on-surface text-base">Farmer / Dairy Owner</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-xs">Manage herd health &amp; daily logs</p>
+</div>
+<span class="material-symbols-outlined check-icon text-primary-container absolute top-md right-md">check_circle</span>
+</button>
+<!-- Role Card: Veterinarian -->
+<button class="role-card relative bg-surface-container-lowest border border-outline-variant rounded-lg p-md text-left transition-all duration-200 hover:border-outline focus:outline-none focus:ring-2 focus:ring-primary-container flex items-start gap-md" onclick="selectRole(this)">
+<div class="bg-surface-container p-sm rounded-full text-secondary">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-on-surface text-base">Field Veterinarian</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-xs">Review alerts &amp; submit diagnostics</p>
+</div>
+<span class="material-symbols-outlined check-icon text-primary-container absolute top-md right-md">check_circle</span>
+</button>
+<!-- Role Card: Milk Center -->
+<button class="role-card relative bg-surface-container-lowest border border-outline-variant rounded-lg p-md text-left transition-all duration-200 hover:border-outline focus:outline-none focus:ring-2 focus:ring-primary-container flex items-start gap-md" onclick="selectRole(this)">
+<div class="bg-surface-container p-sm rounded-full text-secondary">
+<span class="material-symbols-outlined" data-icon="water_drop">water_drop</span>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-on-surface text-base">Milk Collection Center</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-xs">Log daily yields &amp; quality metrics</p>
+</div>
+<span class="material-symbols-outlined check-icon text-primary-container absolute top-md right-md">check_circle</span>
+</button>
+<!-- Role Card: Admin -->
+<button class="role-card relative bg-surface-container-lowest border border-outline-variant rounded-lg p-md text-left transition-all duration-200 hover:border-outline focus:outline-none focus:ring-2 focus:ring-primary-container flex items-start gap-md" onclick="selectRole(this)">
+<div class="bg-surface-container p-sm rounded-full text-secondary">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-on-surface text-base">State / Coop Admin</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-xs">Regional analytics &amp; governance</p>
+</div>
+<span class="material-symbols-outlined check-icon text-primary-container absolute top-md right-md">check_circle</span>
+</button>
+</div>
+</div>
+<!-- Authentication Card -->
+<div class="w-full max-w-md bg-surface-container-lowest rounded-xl shadow-[0_8px_16px_rgba(14,124,123,0.05)] border border-outline-variant/50 p-xl relative overflow-hidden">
+<!-- Decorative subtle accent line top -->
+<div class="absolute top-0 left-0 w-full h-1 bg-primary-container"></div>
+<!-- OTP Login Section (Default) -->
+<form class="space-y-lg">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-xs" for="mobile-number">Mobile Number</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 flex items-center pl-sm text-on-surface-variant font-body-md">+91</span>
+<input class="block w-full pl-12 pr-sm py-sm border border-outline-variant rounded-md text-on-surface bg-surface-container-lowest focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none transition-shadow font-body-md placeholder:text-outline" id="mobile-number" pattern="[0-9]{10}" placeholder="10-digit number" required="" type="tel"/>
+</div>
+</div>
+<button class="w-full bg-primary-container text-on-primary font-label-md text-label-md py-sm px-md rounded-md hover:bg-surface-tint transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-container h-12 flex justify-center items-center gap-sm" type="button">
+<span>Get Secure OTP</span>
+<span class="material-symbols-outlined text-sm" data-icon="lock_open">lock_open</span>
+</button>
+</form>
+<!-- Divider -->
+<div class="my-lg flex items-center">
+<div class="flex-grow border-t border-outline-variant"></div>
+<span class="px-sm text-on-surface-variant font-label-sm text-label-sm">OR</span>
+<div class="flex-grow border-t border-outline-variant"></div>
+</div>
+<!-- Email Login Toggle -->
+<div class="text-center">
+<button class="font-label-md text-label-md text-primary-container hover:text-surface-tint underline decoration-primary-container/30 underline-offset-4 focus:outline-none transition-colors" id="toggle-email-login" type="button">
+                    Use Official Email &amp; Password
+                </button>
+</div>
+<!-- Email Login Section (Hidden by default) -->
+<div class="email-login-section mt-lg space-y-md border-t border-outline-variant/30 pt-md" id="email-login-section">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-xs" for="email">Official Email</label>
+<input class="block w-full px-sm py-sm border border-outline-variant rounded-md text-on-surface bg-surface-container-lowest focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none transition-shadow font-body-md placeholder:text-outline" id="email" placeholder="user@coop.gov.in" type="email"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-xs" for="password">Password</label>
+<div class="relative">
+<input class="block w-full px-sm py-sm border border-outline-variant rounded-md text-on-surface bg-surface-container-lowest focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none transition-shadow font-body-md" id="password" type="password"/>
+<button class="absolute inset-y-0 right-0 flex items-center pr-sm text-on-surface-variant hover:text-on-surface focus:outline-none" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+<div class="flex justify-between items-center mt-sm">
+<label class="flex items-center gap-xs cursor-pointer">
+<input class="rounded border-outline-variant text-primary-container focus:ring-primary-container w-4 h-4" type="checkbox"/>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Remember me</span>
+</label>
+<a class="font-label-sm text-label-sm text-primary-container hover:underline" href="#">Forgot Password?</a>
+</div>
+<button class="w-full mt-md border border-primary-container text-primary-container font-label-md text-label-md py-sm px-md rounded-md hover:bg-primary-container/5 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-container h-12" type="button">
+                    Sign In with Email
+                </button>
+</div>
+</div>
+<!-- Security Badge -->
+<div class="mt-lg flex items-center justify-center gap-xs text-on-surface-variant opacity-80">
+<span class="material-symbols-outlined text-sm" data-icon="shield_lock">shield_lock</span>
+<span class="font-label-sm text-label-sm">Secured by JWT &amp; AES-256 Encryption | Role-Based Access Control</span>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface w-full py-lg px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-md border-t border-outline-variant">
+<div class="text-label-md font-label-md font-semibold text-on-surface">
+            GoNidhan
+        </div>
+<div class="flex flex-wrap justify-center gap-md">
+<a class="font-label-sm text-label-sm text-on-secondary-container hover:text-primary transition-opacity opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-secondary-container hover:text-primary transition-opacity opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-secondary-container hover:text-primary transition-opacity opacity-80 hover:opacity-100" href="#">Security Whitepaper</a>
+</div>
+<div class="font-label-sm text-label-sm text-secondary opacity-80">
+            © 2024 GoNidhan AI Diagnostics. All rights reserved.
+        </div>
+</footer>
+<!-- Interactive Scripts -->
+<script>
+        // Role Selection Logic
+        function selectRole(selectedButton) {
+            // Remove active classes from all cards
+            const cards = document.querySelectorAll('.role-card');
+            cards.forEach(card => {
+                card.classList.remove('active', 'border-primary-container');
+                card.classList.add('border-outline-variant');
+            });
+
+            // Add active class to selected card
+            selectedButton.classList.add('active', 'border-primary-container');
+            selectedButton.classList.remove('border-outline-variant');
+        }
+
+        // Email Login Toggle Logic
+        document.getElementById('toggle-email-login').addEventListener('click', function() {
+            const emailSection = document.getElementById('email-login-section');
+            emailSection.classList.toggle('open');
+            
+            if(emailSection.classList.contains('open')) {
+                this.textContent = 'Hide Email Login';
+            } else {
+                this.textContent = 'Use Official Email & Password';
+            }
+        });
+    </script>
+</body></html>

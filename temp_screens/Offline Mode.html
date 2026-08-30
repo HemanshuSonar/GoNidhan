@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GoNidhan - Offline Resilience State</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#7cd5d3",
+                        "on-background": "#191c1e",
+                        "on-primary-fixed-variant": "#00504f",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-fixed": "#2a1800",
+                        "on-tertiary-fixed-variant": "#643f00",
+                        "surface-dim": "#d8dadc",
+                        "surface-container-low": "#f2f4f6",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#465c7f",
+                        "secondary-fixed": "#d5e3ff",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#98f2f0",
+                        "secondary-fixed-dim": "#b1c7f0",
+                        "primary-fixed-dim": "#7cd5d3",
+                        "on-secondary-fixed": "#001c3b",
+                        "on-tertiary-container": "#fff2e6",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "tertiary-fixed-dim": "#ffb956",
+                        "surface-container": "#eceef0",
+                        "outline": "#6e7979",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#c3fffd",
+                        "primary-container": "#0e7c7b",
+                        "on-secondary-fixed-variant": "#314769",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#f7f9fb",
+                        "secondary-container": "#bfd5fe",
+                        "tertiary-container": "#9a6400",
+                        "primary": "#006161",
+                        "background": "#f7f9fb",
+                        "surface-variant": "#e0e3e5",
+                        "surface": "#f7f9fb",
+                        "secondary": "#495f82",
+                        "tertiary": "#794e00",
+                        "on-surface": "#191c1e",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#bdc9c8",
+                        "surface-tint": "#006a69",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary-fixed": "#002020",
+                        "on-surface-variant": "#3e4948",
+                        "inverse-surface": "#2d3133",
+                        "tertiary-fixed": "#ffddb5",
+                        "on-error-container": "#93000a",
+                        "amber-alert": "#E8A33D"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xs": "4px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "margin-desktop": "48px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col hidden md:flex">
+<!-- Top Offline Banner -->
+<div class="w-full bg-[#E8A33D] text-[#191c1e] py-sm px-margin-desktop flex items-center justify-center gap-sm font-label-md text-label-md sticky top-0 z-[60]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1; font-size: 18px;">cloud_off</span>
+<span>Offline Mode Active — Local SQLite Storage Running</span>
+</div>
+<!-- TopNavBar (Shared Component JSON) -->
+<header class="bg-surface text-primary font-headline-md text-headline-md docked full-width top-10 border-b border-outline-variant flat no shadows flex justify-between items-center w-full px-margin-desktop h-16 sticky z-50">
+<div class="flex items-center gap-lg">
+<span class="font-headline-md text-headline-md font-bold text-primary">GoNidhan</span>
+</div>
+<div class="flex items-center gap-md">
+<div class="hidden md:flex gap-md h-full">
+<!-- Suppressed Navigation Tabs as this is an offline/error state acting as a transactional interruption -->
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:opacity-80 p-sm rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:opacity-80 p-sm rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:opacity-80 p-sm rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<img alt="Veterinarian Profile" class="w-8 h-8 rounded-full object-cover ml-sm border border-outline-variant" data-alt="A professional headshot of a veterinarian in a clinical setting, wearing a white coat, with subtle agricultural elements in the background like a green field or a clean modern barn. High key lighting, modern corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZiuwU0FdQupPpAlyrur8-1qRyUZbs4SI_8mX3WoEuqataaUtTBz_9QpyodEVCgLmDP_E3jwYBvCpdBo6MFLIe-LdvY3-o7kq4QvW1vWNCskZCqe_0KDjGL8B7HgbUnYZgbH6r-TBn3bsPOYksAlI6IAw0j4WrCov9uAjvMHO8Q3-FGR7RFp_6E_AyxgEpzQgKbw2yj8OliO-ee9JC1R6Fh5oD4FzfCVXOv2wuXml_mYZjAns2k10vKg"/>
+</div>
+</header>
+<main class="flex-grow flex flex-col items-center justify-center py-xl px-margin-desktop gap-xl max-w-7xl mx-auto w-full">
+<!-- Status Illustration & Heading -->
+<div class="flex flex-col items-center text-center max-w-2xl">
+<div class="relative mb-lg w-48 h-48 flex items-center justify-center">
+<!-- Decorative background circle -->
+<div class="absolute inset-0 bg-surface-container-high rounded-full opacity-50"></div>
+<span class="material-symbols-outlined text-[100px] text-outline" style="font-variation-settings: 'wght' 200;">cloud_download</span>
+<div class="absolute bottom-4 right-4 bg-surface rounded-full p-1 border-2 border-surface">
+<div class="bg-[#E8A33D] rounded-full p-xs flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-surface-container-lowest" style="font-size: 24px; font-variation-settings: 'FILL' 1;">sync_saved_locally</span>
+</div>
+</div>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-md">No Internet Connection Found</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                You can continue logging milk conductivity, temperature, and visual observations. All predictions remain operational offline and will automatically sync once a network is detected.
+            </p>
+</div>
+<!-- Cached Priority Snapshot Card -->
+<div class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm">
+<div class="flex justify-between items-center mb-lg border-b border-outline-variant pb-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline">dns</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Locally Stored Herd Snapshot</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-sm py-xs rounded-full">Cached 2 hours ago</span>
+</div>
+<!-- Bento-style Grid / Table for desktop -->
+<div class="grid grid-cols-1 gap-md">
+<!-- Cow 1 - High Risk -->
+<div class="flex items-center justify-between p-md border border-outline-variant rounded-lg bg-surface-bright hover:border-primary transition-colors border-l-4 border-l-error">
+<div class="flex items-center gap-lg">
+<div class="w-12 h-12 bg-surface-container-high rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">pets</span>
+</div>
+<div>
+<div class="flex items-center gap-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface">Cow #104</h3>
+<span class="bg-error-container text-on-error-container font-label-sm text-label-sm px-2 py-1 rounded-full flex items-center gap-xs">
+<span class="material-symbols-outlined" style="font-size: 14px;">warning</span> High Risk
+                                </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Last known SCC: 850k</p>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="px-md py-sm border border-outline rounded-lg text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined" style="font-size: 18px;">device_thermostat</span> Log Temp
+                        </button>
+<button class="px-md py-sm border border-outline rounded-lg text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined" style="font-size: 18px;">water_drop</span> Log Milk
+                        </button>
+<button class="px-md py-sm border border-outline rounded-lg text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined" style="font-size: 18px;">visibility</span> Log Obs
+                        </button>
+</div>
+</div>
+<!-- Cow 2 - Moderate Risk -->
+<div class="flex items-center justify-between p-md border border-outline-variant rounded-lg bg-surface-bright hover:border-primary transition-colors border-l-4 border-l-[#E8A33D]">
+<div class="flex items-center gap-lg">
+<div class="w-12 h-12 bg-surface-container-high rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">pets</span>
+</div>
+<div>
+<div class="flex items-center gap-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface">Cow #212</h3>
+<span class="bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm px-2 py-1 rounded-full flex items-center gap-xs bg-opacity-20 text-[#9a6400]">
+<span class="material-symbols-outlined" style="font-size: 14px;">priority_high</span> Moderate Risk
+                                </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Last known SCC: 420k</p>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="px-md py-sm border border-outline rounded-lg text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined" style="font-size: 18px;">device_thermostat</span> Log Temp
+                        </button>
+<button class="px-md py-sm border border-outline rounded-lg text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined" style="font-size: 18px;">water_drop</span> Log Milk
+                        </button>
+<button class="px-md py-sm border border-outline rounded-lg text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined" style="font-size: 18px;">visibility</span> Log Obs
+                        </button>
+</div>
+</div>
+<!-- Cow 3 - Monitor -->
+<div class="flex items-center justify-between p-md border border-outline-variant rounded-lg bg-surface-bright hover:border-primary transition-colors border-l-4 border-l-secondary">
+<div class="flex items-center gap-lg">
+<div class="w-12 h-12 bg-surface-container-high rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">pets</span>
+</div>
+<div>
+<div class="flex items-center gap-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface">Cow #089</h3>
+<span class="bg-secondary-container text-on-secondary-container font-label-sm text-label-sm px-2 py-1 rounded-full flex items-center gap-xs">
+<span class="material-symbols-outlined" style="font-size: 14px;">info</span> Monitor
+                                </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Last known SCC: 180k</p>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="px-md py-sm border border-outline rounded-lg text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined" style="font-size: 18px;">device_thermostat</span> Log Temp
+                        </button>
+<button class="px-md py-sm border border-outline rounded-lg text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined" style="font-size: 18px;">water_drop</span> Log Milk
+                        </button>
+<button class="px-md py-sm border border-outline rounded-lg text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined" style="font-size: 18px;">visibility</span> Log Obs
+                        </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex gap-md mt-lg">
+<button class="px-lg py-3 border border-outline rounded-lg text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors flex items-center gap-sm h-12">
+<span class="material-symbols-outlined">refresh</span>
+                Force Network Re-Check
+            </button>
+<button class="px-lg py-3 bg-primary-container text-on-primary font-label-md text-label-md rounded-lg hover:bg-primary transition-colors flex items-center gap-sm h-12 shadow-sm">
+                Continue Offline Inspections
+                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</main>
+</body></html>

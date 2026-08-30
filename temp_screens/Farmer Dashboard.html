@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GoNidhan - Farmer Home Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "surface-container-lowest": "#ffffff",
+                  "on-error": "#ffffff",
+                  "on-tertiary-container": "#fff2e6",
+                  "inverse-on-surface": "#eff1f3",
+                  "tertiary-container": "#9a6400",
+                  "surface": "#f7f9fb",
+                  "primary": "#006161",
+                  "on-background": "#191c1e",
+                  "on-secondary-fixed-variant": "#314769",
+                  "surface-container-high": "#e6e8ea",
+                  "on-tertiary": "#ffffff",
+                  "on-primary-fixed": "#002020",
+                  "inverse-primary": "#7cd5d3",
+                  "on-tertiary-fixed": "#2a1800",
+                  "outline-variant": "#bdc9c8",
+                  "secondary-fixed": "#d5e3ff",
+                  "on-primary-container": "#c3fffd",
+                  "on-tertiary-fixed-variant": "#643f00",
+                  "error-container": "#ffdad6",
+                  "secondary-fixed-dim": "#b1c7f0",
+                  "surface-bright": "#f7f9fb",
+                  "on-primary": "#ffffff",
+                  "surface-container-highest": "#e0e3e5",
+                  "outline": "#6e7979",
+                  "primary-container": "#0e7c7b",
+                  "secondary": "#495f82",
+                  "on-surface-variant": "#3e4948",
+                  "surface-container": "#eceef0",
+                  "surface-dim": "#d8dadc",
+                  "on-surface": "#191c1e",
+                  "surface-variant": "#e0e3e5",
+                  "on-secondary-container": "#465c7f",
+                  "on-error-container": "#93000a",
+                  "on-primary-fixed-variant": "#00504f",
+                  "inverse-surface": "#2d3133",
+                  "tertiary": "#794e00",
+                  "tertiary-fixed": "#ffddb5",
+                  "surface-tint": "#006a69",
+                  "secondary-container": "#bfd5fe",
+                  "on-secondary": "#ffffff",
+                  "primary-fixed": "#98f2f0",
+                  "background": "#f7f9fb",
+                  "error": "#ba1a1a",
+                  "primary-fixed-dim": "#7cd5d3",
+                  "surface-container-low": "#f2f4f6",
+                  "tertiary-fixed-dim": "#ffb956",
+                  "on-secondary-fixed": "#001c3b"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "gutter": "16px",
+                  "base": "4px",
+                  "margin-mobile": "16px",
+                  "md": "16px",
+                  "margin-desktop": "48px",
+                  "xs": "4px",
+                  "lg": "24px",
+                  "xl": "32px",
+                  "sm": "8px"
+          },
+          "fontFamily": {
+                  "display-lg": [
+                          "Inter"
+                  ],
+                  "body-lg": [
+                          "Inter"
+                  ],
+                  "body-md": [
+                          "Inter"
+                  ],
+                  "headline-lg": [
+                          "Inter"
+                  ],
+                  "label-sm": [
+                          "Inter"
+                  ],
+                  "headline-md": [
+                          "Inter"
+                  ],
+                  "headline-lg-mobile": [
+                          "Inter"
+                  ],
+                  "label-md": [
+                          "Inter"
+                  ]
+          },
+          "fontSize": {
+                  "display-lg": [
+                          "48px",
+                          {
+                                  "lineHeight": "56px",
+                                  "letterSpacing": "-0.02em",
+                                  "fontWeight": "700"
+                          }
+                  ],
+                  "body-lg": [
+                          "18px",
+                          {
+                                  "lineHeight": "28px",
+                                  "fontWeight": "400"
+                          }
+                  ],
+                  "body-md": [
+                          "16px",
+                          {
+                                  "lineHeight": "24px",
+                                  "fontWeight": "400"
+                          }
+                  ],
+                  "headline-lg": [
+                          "32px",
+                          {
+                                  "lineHeight": "40px",
+                                  "letterSpacing": "-0.01em",
+                                  "fontWeight": "600"
+                          }
+                  ],
+                  "label-sm": [
+                          "12px",
+                          {
+                                  "lineHeight": "16px",
+                                  "letterSpacing": "0.03em",
+                                  "fontWeight": "600"
+                          }
+                  ],
+                  "headline-md": [
+                          "20px",
+                          {
+                                  "lineHeight": "28px",
+                                  "fontWeight": "600"
+                          }
+                  ],
+                  "headline-lg-mobile": [
+                          "24px",
+                          {
+                                  "lineHeight": "32px",
+                                  "fontWeight": "600"
+                          }
+                  ],
+                  "label-md": [
+                          "14px",
+                          {
+                                  "lineHeight": "20px",
+                                  "letterSpacing": "0.01em",
+                                  "fontWeight": "500"
+                          }
+                  ]
+          }
+  },
+      },
+    }
+  </script>
+<style>
+    body {
+      background-color: #f7f9fb; /* background */
+    }
+    .status-no-risk { background-color: #2E8B57; color: white; }
+    .status-low-risk { background-color: #E8A33D; color: white; }
+    .status-mod-risk { background-color: #F4A261; color: white; }
+    .status-high-risk { background-color: #D64545; color: white; }
+    
+    .status-border-high { border-left-width: 4px; border-left-color: #D64545; }
+    .status-border-mod { border-left-width: 4px; border-left-color: #F4A261; }
+    
+    .card-shadow { box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+  </style>
+</head>
+<body class="font-body-md text-on-surface pb-24 md:pb-0 md:pt-20">
+<!-- TopAppBar (Web) -->
+<header class="hidden md:flex fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-surface border-b border-outline-variant flat no shadows transition-transform duration-150">
+<div class="flex items-center gap-2">
+<img alt="GoNidhan Logo" class="h-8 w-8 object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1UtsWnWYxb85QTySKNS5GoaLMbbpxJDYFlUTZ5pku-dbF9uqOhGxglHmpcauu4Kt1dc7gXCjebSQRLDyym69ZYYvksQqBP-PLh8DEAdkIsVSAS0LRSy6WJI4vULNE6KbUpjUCFcrz8h1u-Jhko251n5ku1vtwlDDAFEU7Qqy1ckwhGK38bbYMJ1VnHu0hDNOEyMGI_N11CZp74A_zq6o825Hbdl18dzfCWckJO70kLm2QOfLZ9gCk2cemVS"/>
+<span class="font-display-lg text-display-lg text-primary">GoNidhan</span>
+</div>
+<div class="flex gap-lg font-headline-md text-headline-md">
+<a class="text-primary font-bold hover:bg-surface-container-high transition-colors px-3 py-2 rounded-lg" href="#">Home</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors px-3 py-2 rounded-lg" href="#">Herd List</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors px-3 py-2 rounded-lg" href="#">Alerts</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors px-3 py-2 rounded-lg" href="#">Profile</a>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors text-primary">
+<span class="material-symbols-outlined text-2xl" data-icon="bluetooth_searching">bluetooth_searching</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors text-primary">
+<span class="material-symbols-outlined text-2xl" data-icon="notifications">notifications</span>
+</button>
+<img class="h-8 w-8 rounded-full object-cover ml-2" data-alt="A professional headshot of a male dairy farmer in his 40s, wearing practical outdoor clothing. He has a weathered but friendly face, short dark hair, and is lit by natural daylight. The background is a slightly blurred, modern clean dairy facility. High contrast, clinical yet rugged aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBv019ZsBh2ca_4JXuBaBN8rshz-fHE2KffiFhCUGyg6fSGx5tBxTWkzaiz9WPCRuxw7Vxf5Wlp3mqZO516aFiFoSUGpZPImmromqPqqa4zRebVxVXYV3iSqsUcsdUJwe-2WxOb_yy28NQm8DKFAVoZHs0st15OHmGIhfsf45s9toXAQOjUvnatLSPfyBMdXs26OOU3HARE3vUFLDykiselQdW3ynNlfzhka4Wn0v_o3RPEvQVLtZnl0w"/>
+</div>
+</header>
+<!-- Mobile Top Header (Non-Standard Nav) -->
+<div class="md:hidden flex justify-between items-center p-margin-mobile bg-surface-container-lowest">
+<img alt="GoNidhan Logo" class="h-10 w-10 object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1UtsWnWYxb85QTySKNS5GoaLMbbpxJDYFlUTZ5pku-dbF9uqOhGxglHmpcauu4Kt1dc7gXCjebSQRLDyym69ZYYvksQqBP-PLh8DEAdkIsVSAS0LRSy6WJI4vULNE6KbUpjUCFcrz8h1u-Jhko251n5ku1vtwlDDAFEU7Qqy1ckwhGK38bbYMJ1VnHu0hDNOEyMGI_N11CZp74A_zq6o825Hbdl18dzfCWckJO70kLm2QOfLZ9gCk2cemVS"/>
+<div class="flex gap-2">
+<button class="p-2 rounded-full hover:bg-surface-container-high text-primary">
+<span class="material-symbols-outlined text-2xl" data-icon="bluetooth_searching">bluetooth_searching</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-high text-primary">
+<span class="material-symbols-outlined text-2xl" data-icon="notifications">notifications</span>
+</button>
+</div>
+</div>
+<main class="max-w-[1280px] mx-auto p-margin-mobile md:p-margin-desktop space-y-xl">
+<!-- Header Section -->
+<section class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div class="flex flex-wrap items-center gap-2">
+<div class="bg-surface-container-high px-4 py-2 rounded-full font-label-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-xl" data-icon="pets">pets</span>
+          Gir Dairy Herd - 24 Animals
+        </div>
+<div class="bg-surface-container-high px-4 py-2 rounded-full font-label-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-xl" data-icon="thermostat">thermostat</span>
+          THI: 72 - Normal
+        </div>
+</div>
+<button class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full font-label-md flex items-center gap-2 hover:bg-secondary-fixed transition-colors">
+<span class="material-symbols-outlined" data-icon="volume_up">volume_up</span>
+        Tap to Listen
+      </button>
+</section>
+<!-- Herd Summary Cards -->
+<section>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-on-surface mb-md">Herd Summary</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-md">
+<div class="status-no-risk p-lg rounded-xl flex flex-col justify-between h-32 card-shadow">
+<span class="font-label-md opacity-90">No Risk</span>
+<span class="font-display-lg">18</span>
+</div>
+<div class="status-low-risk p-lg rounded-xl flex flex-col justify-between h-32 card-shadow">
+<span class="font-label-md opacity-90">Low Risk</span>
+<span class="font-display-lg">4</span>
+</div>
+<div class="status-mod-risk p-lg rounded-xl flex flex-col justify-between h-32 card-shadow">
+<span class="font-label-md opacity-90">Moderate</span>
+<span class="font-display-lg">1</span>
+</div>
+<div class="status-high-risk p-lg rounded-xl flex flex-col justify-between h-32 card-shadow">
+<span class="font-label-md opacity-90">High Risk</span>
+<span class="font-display-lg">1</span>
+</div>
+</div>
+</section>
+<!-- Priority Attention -->
+<section>
+<div class="flex justify-between items-end mb-md">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-on-surface">Today's Priority Attention</h2>
+<a class="text-primary font-label-md hover:underline" href="#">View All</a>
+</div>
+<div class="space-y-md">
+<!-- High Risk Card -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant status-border-high card-shadow hover:border-primary transition-colors cursor-pointer group">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div class="flex items-center gap-4">
+<div class="h-12 w-12 rounded-full bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl" data-icon="warning">warning</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<h3 class="font-headline-md text-on-surface">Cow #104 (Gir)</h3>
+<span class="bg-error/10 text-error px-2 py-0.5 rounded-full font-label-sm">High Risk - 84%</span>
+</div>
+<p class="font-body-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="insights">insights</span>
+                  Conductivity spike +18%, Yield down 1.2L
+                </p>
+</div>
+</div>
+<button class="bg-primary-container text-on-primary-container font-label-md px-6 py-3 rounded-lg w-full md:w-auto hover:opacity-90 transition-opacity">
+              View Details
+            </button>
+</div>
+</div>
+<!-- Moderate Risk Card (Example) -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant status-border-mod card-shadow hover:border-primary transition-colors cursor-pointer">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div class="flex items-center gap-4">
+<div class="h-12 w-12 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl" data-icon="info">info</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<h3 class="font-headline-md text-on-surface">Cow #082 (Gir)</h3>
+<span class="bg-tertiary/10 text-tertiary px-2 py-0.5 rounded-full font-label-sm">Mod Risk - 52%</span>
+</div>
+<p class="font-body-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="trending_down">trending_down</span>
+                  Slight yield drop detected over 3 days
+                </p>
+</div>
+</div>
+<button class="border border-primary text-primary font-label-md px-6 py-3 rounded-lg w-full md:w-auto hover:bg-primary-container hover:text-on-primary-container transition-colors">
+              Review
+            </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Quick Action FAB (Rendered because context is Home/Dashboard) -->
+<button class="fixed bottom-24 md:bottom-8 right-4 md:right-8 bg-primary-container text-on-primary-container p-4 rounded-xl shadow-lg flex items-center gap-2 hover:scale-105 transition-transform z-40">
+<span class="material-symbols-outlined text-2xl" data-icon="qr_code_scanner">qr_code_scanner</span>
+<span class="font-label-md hidden md:inline">Scan Milk Sample</span>
+</button>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-surface-container-lowest shadow-sm rounded-t-xl font-label-md text-label-md">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 hover:bg-surface-container-high transition-colors scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+      Home
+    </a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="group">group</span>
+      Herd List
+    </a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="warning">warning</span>
+      Alerts
+    </a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="person">person</span>
+      Profile
+    </a>
+</nav>
+</body></html>
